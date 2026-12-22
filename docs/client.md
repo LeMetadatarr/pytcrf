@@ -16,7 +16,7 @@ Games sit in the category tree of the wiki: `Category:Games by platform`, then o
 ```python
 import pytcrf
 
-client = pytcrf.TCRF(delay=1)
+client = pytcrf.TCRF()
 print(client.list_platforms())
 for game in client.iter_games(platforms=["Genesis"]):
     print(game.title, game.platforms)
@@ -52,7 +52,13 @@ Debug Mode Hold A and press Start on the title screen.
 None
 ```
 
-`get_game` sends one request. With `with_section_text=True`, it sends one more request for each section. That call returns no platforms unless you give `platforms` ([issue 10](https://github.com/LeMetadatarr/pytcrf/issues/10)). `get_game` does not follow sub-pages of a game page.
+`get_game` sends one request. With `with_section_text=True`, it sends one more request for each section. That call returns no platforms unless you also give `platforms` or `with_wikitext=True` ([issue 10](https://github.com/LeMetadatarr/pytcrf/issues/10)). `get_game` does not follow sub-pages of a game page.
+
+A response that holds an API error gives the same result as no match: `None`, an empty string or no members. To see which one you have, read the `error` key of the [API response](advanced.md#errors).
+
+## Other category trees
+
+`iter_category_members` reads any category, not only the platform tree. The wiki also files games by developer, publisher and series, and it has categories such as `Category:Unlicensed games`, `Category:Unreleased games` and `Category:Prototype versions`. These names are not checked against the live wiki.
 
 ## Calls
 

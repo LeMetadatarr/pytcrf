@@ -19,7 +19,7 @@ The [robots.txt of tcrf.net](https://tcrf.net/robots.txt) states:
 - "`Content-Signal: search=yes,ai-train=no,use=reference`"
 - "ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790"
 
-Do not use TCRF text to train or fine-tune a model. The same file refuses a list of AI crawlers and AI agents. Read it before you connect an agent to this client.
+The content of TCRF may be under a CC BY-SA licence, which asks for credit and for the same licence on copies. These docs did not verify this. Do not use TCRF text to train or fine-tune a model. The same file refuses a list of AI crawlers and AI agents. Read it before you connect an agent to this client.
 
 The site can answer a program with HTTP 403 and a Cloudflare challenge page. The pages about copyright and terms of the site answered in this way, so these docs do not quote them. Read the licence of the content on tcrf.net in a browser before you copy, store or share text.
 
@@ -55,6 +55,12 @@ Example Quest (Genesis) ['Genesis']
 ```
 
 For a real game, give the exact title of its TCRF page.
+
+## Related
+
+[pyromhacking](https://github.com/LeMetadatarr/pyromhacking) is a client for romhacking data. TCRF tells what a game holds or lost, and romhacking data tells what people changed. The page title (`tcrf_title`) is the identifier of a game here.
+
+The scripts in [examples/](examples/) reach the live site. Run them only when the limits above permit it.
 
 ## Documentation
 

@@ -20,7 +20,7 @@ from pytcrf import TCRF, dataset
 
 n = dataset.build_pages_dataset(
     "tcrf_pages.jsonl", platforms=["Genesis"], notable_only=True,
-    transport=TCRF(delay=1).transport)
+    transport=TCRF().transport)
 print(n, "rows")
 with open("tcrf_pages.jsonl", encoding="utf-8") as rows:
     print(rows.readline().strip())
@@ -47,7 +47,7 @@ with open("tcrf_pages.jsonl", encoding="utf-8") as rows:
 | Field | Type | Meaning |
 | :--- | :--- | :--- |
 | `game` | string | Page title |
-| `platform` | string | Platform. A game on two platforms has a set of rows for each |
+| `platform` | string | Platform. The export writes rows for the first platform of a game only ([issue 13](https://github.com/LeMetadatarr/pytcrf/issues/13)). `page_to_rows` writes a set of rows for each platform of the object that you give it |
 | `pageid` | integer or null | Page number in the wiki |
 | `section` | string | Heading |
 | `level` | integer | Heading depth |

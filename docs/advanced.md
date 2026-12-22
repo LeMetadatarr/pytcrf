@@ -14,7 +14,7 @@ This page sets how pytcrf reaches `https://tcrf.net/api.php` and shows the error
 ```python
 from pytcrf import TCRF, ScraperBlocked
 
-client = TCRF(delay=1)
+client = TCRF()
 client.transport.session.headers["User-Agent"] = "my-app/1.0"
 try:
     client.get_game("Blocked Example")
@@ -80,6 +80,19 @@ uv pip install --prerelease=allow ".[stealth]"
 | `RuntimeError` | The server sent a challenge page or a block page, or `wayback` mode found no copy. `ScraperBlocked` is a subclass |
 | `requests.ConnectionError`, `requests.Timeout` | Network failure in `requests` mode |
 | `ValueError` | `mode` is not one of the four modes, or the response is not JSON |
+
+The API reports some errors with HTTP status 200, in an `error` key. `get_game`, `get_section_text` and the category calls do not raise for them. Read the key to tell an error from no match:
+
+```python
+from pytcrf import TCRF
+
+reply = TCRF().transport.api({"action": "parse", "page": "No Such Game", "prop": "sections|wikitext"})
+print(reply["error"]["code"])
+```
+
+```text
+missingtitle
+```
 
 pytcrf does not retry. In `curl_cffi` mode with the `stealth` extra, a network failure raises an exception of `curl_cffi`.
 
