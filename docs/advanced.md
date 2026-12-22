@@ -1,85 +1,100 @@
-# Transport, the interstitial, and the scraper trap
+# Connection and errors
+<!-- agent-hint
+covers: the request delay, the transport modes, proxy and timeout, and the errors
+source: pytcrf/transport.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: dataset.md
+-->
 
-pytcrf talks to one surface: the TCRF MediaWiki JSON API at
-`https://tcrf.net/api.php`. Two documented site behaviors need handling.
+This page sets how pytcrf reaches `https://tcrf.net/api.php` and shows the errors. The examples use [synthetic responses](fixtures/README.md).
 
-## 1. The referer interstitial
-
-A request to `api.php` with no `Referer` header pointing at the requested
-page gets an HTTP 403 with a small HTML page:
-
-> Request Interrupted — Please click below to verify you aren't an automated
-> bot. If you continue to see this error, you may have a browser or extension
-> that is blocking referrer headers.
-
-The site names the cause itself: a missing referer. The "continue" link
-points back at the same URL, so a real browser re-requests the page with a
-referer equal to that URL. pytcrf reproduces exactly this: every
-`Transport.api` call sends `Referer: <the request url>`. This needs no
-cookie or JavaScript solving.
-
-## 2. The `allpages` scraper trap
-
-`list=allpages` does not return an error. It returns a valid-looking JSON
-envelope whose values are the string `"invalid response for scrapers"`,
-repeated for tens of megabytes (HTTP 200). Loading this with `json.loads`
-buffers the whole payload, then fails deep inside the parser.
-
-pytcrf never calls trapped modules. It enumerates through
-`list=categorymembers` (the `Category:Games` tree, see
-[categories.md](categories.md)), which the wiki serves normally. As a safety
-net, `Transport.api` inspects the first slice of every response and raises
-`ScraperBlocked` if it sees the trap marker, so a blocked module fails fast
-instead of allocating gigabytes.
+## Example
 
 ```python
-import pytcrf
-from pytcrf import Transport
-from pytcrf.transport import ScraperBlocked
+from pytcrf import TCRF, ScraperBlocked
 
-t = Transport()
+client = TCRF()
+client.transport.session.headers["User-Agent"] = "my-app/1.0"
 try:
-    t.api({"action": "query", "list": "allpages", "apnamespace": "0"})
+    client.get_game("Blocked Example")
 except ScraperBlocked:
-    pass   # expected — use Category enumeration instead
+    print("the site sent its scraper trap")
 ```
 
-## Transport modes
+```text
+the site sent its scraper trap
+```
 
-Everything routes through `unblock_requests.CloudflareSession`. Select a mode
-with a constructor keyword argument or an environment variable (`PYTCRF_`
-prefix). An explicit keyword argument wins.
+## Request delay
 
-| Mode | Behavior |
-|---|---|
-| `curl_cffi` *(default)* | live fetch with Chrome/Firefox TLS impersonation (needs the `stealth` extra), else plain `requests` |
-| `requests` | live fetch with plain `requests` |
-| `wayback` | latest Internet Archive snapshot |
-| `flaresolverr` | fetch through a FlareSolverr proxy |
+`delay` is the minimum time in seconds between two API calls of one transport. The default is 10. `TCRF(delay=...)` and `Transport(delay=...)` set it. The module functions share one transport with the default.
+
+## What the client sends
+
+Each call sends a `Referer` header equal to the request URL. The API can answer a request without it with HTTP 403. The client asks for categories with `list=categorymembers`, because the module `list=allpages` answers with the text "invalid response for scrapers".
+
+## Modes
+
+HTTP goes through `unblock_requests.CloudflareSession`. That library can pass bot checks of a site.
+
+| Mode | Behaviour |
+| :--- | :--- |
+| `curl_cffi` (default) | Imitates the TLS of a browser when the `stealth` extra is installed. Without the extra, it uses plain `requests` |
+| `requests` | Plain `requests` |
+| `wayback` | Reads the latest copy in the Internet Archive |
+| `flaresolverr` | Sends the request through a FlareSolverr server, which runs a browser |
 
 ```python
-from pytcrf import Transport, TCRF
+from pytcrf import TCRF, Transport
 
-Transport(mode="wayback")                              # force the archive
-Transport(flaresolverr_url="http://localhost:8191")  # via FlareSolverr
-client = TCRF(delay=2.0)                               # 2 s between calls
+archive = TCRF(wayback=True)
+plain = Transport(mode="requests", delay=10)
 ```
 
-### Environment fallbacks
+An argument wins over an environment variable.
 
 | Variable | Meaning |
-|---|---|
-| `PYTCRF_TRANSPORT` | `requests` / `curl_cffi` / `wayback` / `flaresolverr` |
-| `PYTCRF_FLARESOLVERR_URL` | FlareSolverr base URL (selects that mode) |
-| `PYTCRF_FLARESOLVERR_TIMEOUT` | per-request solve budget (ms) |
-| `PYTCRF_WAYBACK_FALLBACK` | fall back to the archive on a live failure |
+| :--- | :--- |
+| `PYTCRF_TRANSPORT` | The mode |
+| `PYTCRF_FLARESOLVERR_URL` | FlareSolverr address. It selects that mode |
+| `PYTCRF_FLARESOLVERR_TIMEOUT` | Time limit of the solver in milliseconds |
+| `PYTCRF_WAYBACK_FALLBACK` | `1` reads the Internet Archive when a live request raises an error or the site blocks it |
 
-## Politeness
+The install of the `stealth` extra, from the clone:
 
-`Transport(delay=…)` (default 10.0 s) enforces a minimum gap between API
-calls. A section-text corpus build makes one call per section per page, so
-keep the delay up and treat a full crawl as a homelab job. See
-[PROVENANCE.md](../PROVENANCE.md).
+```bash
+uv pip install --prerelease=allow ".[stealth]"
+```
+
+## Proxy and timeout
+
+`transport.session` is a `requests.Session`. Set a proxy with `transport.session.proxies.update({"https": "http://127.0.0.1:3128"})`. Each API call has a time limit of 60 seconds, and pytcrf has no option to change it.
+
+## Errors
+
+| Error | Cause |
+| :--- | :--- |
+| `pytcrf.ScraperBlocked` | The response starts with the scraper trap text |
+| `requests.HTTPError` | HTTP status 400 or higher |
+| `RuntimeError` | The server sent a challenge page or a block page, or `wayback` mode found no copy. `ScraperBlocked` is a subclass |
+| `requests.ConnectionError`, `requests.Timeout` | Network failure in `requests` mode |
+| `ValueError` | `mode` is not one of the four modes, or the response is not JSON |
+
+The API reports some errors with HTTP status 200, in an `error` key. `get_game`, `get_section_text` and the category calls do not raise for them. Read the key to tell an error from no match:
+
+```python
+from pytcrf import TCRF
+
+reply = TCRF().transport.api({"action": "parse", "page": "No Such Game", "prop": "sections|wikitext"})
+print(reply["error"]["code"])
+```
+
+```text
+missingtitle
+```
+
+pytcrf does not retry. In `curl_cffi` mode with the `stealth` extra, a network failure raises an exception of `curl_cffi`.
 
 ---
-[← The Category:Games tree](categories.md) · [Home](../README.md) · [Datasets and ML planning →](dataset.md)
+[← Query TCRF](client.md) · [Home](index.md) · [Next →](dataset.md)

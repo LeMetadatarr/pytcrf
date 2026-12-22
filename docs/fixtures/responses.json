@@ -1,0 +1,210 @@
+[
+ {
+  "url": "https://tcrf.net/api.php?action=query&list=categorymembers&cmtitle=Category%3AGames+by+platform&cmlimit=500&cmtype=subcat&format=json",
+  "status": 200,
+  "body": {
+   "query": {
+    "categorymembers": [
+     {
+      "pageid": 1,
+      "ns": 14,
+      "title": "Category:Genesis games"
+     },
+     {
+      "pageid": 2,
+      "ns": 14,
+      "title": "Category:NES games"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://tcrf.net/api.php?action=query&list=categorymembers&cmtitle=Category%3AGenesis+games&cmlimit=500&cmtype=page&format=json",
+  "status": 200,
+  "body": {
+   "query": {
+    "categorymembers": [
+     {
+      "pageid": 100,
+      "ns": 0,
+      "title": "Example Quest (Genesis)"
+     },
+     {
+      "pageid": 101,
+      "ns": 0,
+      "title": "Sample Racer (Genesis)"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://tcrf.net/api.php?action=parse&page=Example+Quest+%28Genesis%29&prop=sections%7Cwikitext&format=json",
+  "status": 200,
+  "body": {
+   "parse": {
+    "title": "Example Quest (Genesis)",
+    "pageid": 100,
+    "sections": [
+     {
+      "level": "2",
+      "line": "Sub-Pages",
+      "index": "1",
+      "anchor": "Sub-Pages"
+     },
+     {
+      "level": "2",
+      "line": "Unused Graphics",
+      "index": "2",
+      "anchor": "Unused_Graphics"
+     },
+     {
+      "level": "2",
+      "line": "Debug Mode",
+      "index": "3",
+      "anchor": "Debug_Mode"
+     },
+     {
+      "level": "3",
+      "line": "Level Select",
+      "index": "4",
+      "anchor": "Level_Select"
+     }
+    ],
+    "wikitext": {
+     "*": "{{Bob\n| title= Example Quest\n| system= Genesis\n}}"
+    }
+   }
+  }
+ },
+ {
+  "url": "https://tcrf.net/api.php?action=parse&page=Example+Quest+%28Genesis%29&prop=text&section=3&format=json",
+  "status": 200,
+  "body": {
+   "parse": {
+    "title": "Example Quest (Genesis)",
+    "pageid": 100,
+    "text": {
+     "*": "<div><h2>Debug Mode<span>[<a>edit</a>]</span></h2><p>Hold A and press Start on the title screen.<sup class=\"reference\">[1]</sup></p></div>"
+    }
+   }
+  }
+ },
+ {
+  "url": "https://tcrf.net/api.php?action=parse&page=No+Such+Game&prop=sections%7Cwikitext&format=json",
+  "status": 200,
+  "body": {
+   "error": {
+    "code": "missingtitle"
+   }
+  }
+ },
+ {
+  "url": "https://tcrf.net/api.php?action=parse&page=Blocked+Example&prop=sections%7Cwikitext&format=json",
+  "status": 200,
+  "body": {
+   "parse": {
+    "title": "invalid response for scrapers"
+   }
+  }
+ },
+ {
+  "url": "https://tcrf.net/api.php?action=parse&page=Sample+Racer+%28Genesis%29&prop=sections&format=json",
+  "status": 200,
+  "body": {
+   "parse": {
+    "title": "Sample Racer (Genesis)",
+    "pageid": 101,
+    "sections": [
+     {
+      "level": "2",
+      "line": "Unused Music",
+      "index": "1",
+      "anchor": "Unused_Music"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://tcrf.net/api.php?action=parse&page=Sample+Racer+%28Genesis%29&prop=text&section=1&format=json",
+  "status": 200,
+  "body": {
+   "parse": {
+    "text": {
+     "*": "<p>One track has no use in the game.</p>"
+    }
+   }
+  }
+ },
+ {
+  "url": "https://tcrf.net/api.php?action=parse&page=Example+Quest+%28Genesis%29&prop=sections&format=json",
+  "status": 200,
+  "body": {
+   "parse": {
+    "title": "Example Quest (Genesis)",
+    "pageid": 100,
+    "sections": [
+     {
+      "level": "2",
+      "line": "Sub-Pages",
+      "index": "1",
+      "anchor": "Sub-Pages"
+     },
+     {
+      "level": "2",
+      "line": "Unused Graphics",
+      "index": "2",
+      "anchor": "Unused_Graphics"
+     },
+     {
+      "level": "2",
+      "line": "Debug Mode",
+      "index": "3",
+      "anchor": "Debug_Mode"
+     },
+     {
+      "level": "3",
+      "line": "Level Select",
+      "index": "4",
+      "anchor": "Level_Select"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "url": "https://tcrf.net/api.php?action=parse&page=Example+Quest+%28Genesis%29&prop=text&section=1&format=json",
+  "status": 200,
+  "body": {
+   "parse": {
+    "text": {
+     "*": "<p>Invented text for Sub-Pages.</p>"
+    }
+   }
+  }
+ },
+ {
+  "url": "https://tcrf.net/api.php?action=parse&page=Example+Quest+%28Genesis%29&prop=text&section=2&format=json",
+  "status": 200,
+  "body": {
+   "parse": {
+    "text": {
+     "*": "<p>Invented text for Unused Graphics.</p>"
+    }
+   }
+  }
+ },
+ {
+  "url": "https://tcrf.net/api.php?action=parse&page=Example+Quest+%28Genesis%29&prop=text&section=4&format=json",
+  "status": 200,
+  "body": {
+   "parse": {
+    "text": {
+     "*": "<p>Invented text for Level Select.</p>"
+    }
+   }
+  }
+ }
+]

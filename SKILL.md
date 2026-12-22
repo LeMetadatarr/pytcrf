@@ -1,24 +1,19 @@
 ---
 name: pytcrf
-description: Query The Cutting Room Floor (tcrf.net) for unused, cut, debug, and regional game content on behalf of users who cannot navigate the website, providing voice-first accessible access to game-preservation knowledge.
+description: Read unused, cut, debug and regional game content from The Cutting Room Floor with the pytcrf library.
 ---
-# pytcrf — The Cutting Room Floor for agents
-
-## When to use
-
-Use this skill when a user asks about:
-- Cut, removed, unused, or hidden content in a specific video game
-- Debug modes, prototype differences, or leftover assets in a game
-- Regional or revisional differences between game releases
-- "What was cut from <game>?" or "Did <game> have any unused content?"
-- Browsing games by platform to discover preservation trivia
-
-The skill is the voice-first / screen-reader replacement for tcrf.net — do not send users to the website; fetch and speak the content for them.
+# pytcrf
 
 ## Install
 
+`pytcrf` is not on PyPI. Install from a clone, with Python 3.11 or later.
+
 ```bash
-pip install pytcrf
+git clone https://github.com/LeMetadatarr/pytcrf
+cd pytcrf
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow .
 ```
 
 ## Core operations
@@ -108,7 +103,7 @@ Binds all calls to one configured transport with a shared polite delay. Preferre
 ```python
 import pytcrf
 
-client = pytcrf.TCRF(delay=1.5)
+client = pytcrf.TCRF()
 game = client.get_game("Sonic the Hedgehog (Genesis)")
 for s in game.notable_sections:
     text = client.get_section_text(game.title, s.index)
@@ -117,11 +112,10 @@ for s in game.notable_sections:
 
 ## Access notes
 
-pytcrf talks directly to the public MediaWiki JSON API at `tcrf.net/api.php`. No API key or account is required. The client automatically adds the self-referencing `Referer` header the site requires and avoids `list=allpages` (a scraper trap) by enumerating the `Category:Games` tree instead. A configurable polite delay (default 1 second) is applied between requests.
+pytcrf talks directly to the MediaWiki JSON API at `tcrf.net/api.php`. No API key or account is required. The client automatically adds the self-referencing `Referer` header the site requires and avoids `list=allpages` (a scraper trap) by enumerating the `Category:Games` tree instead. The default delay between requests is 10 seconds.
 
-## Speaking the results (accessibility)
+## Report the results
 
-- To answer "what was cut from X?": call `get_game(title)` and read aloud each `s.line` in `game.notable_sections` — these are the preservation-relevant headings (unused graphics, debug mode, regional differences, etc.).
-- To read a section aloud: call `get_section_text(title, section.index)` and speak the returned plain text; trim to the first 2–3 sentences for a voice summary.
-- To handle "tell me about cut content in <game>": use `notable_sections` as a menu ("This game has 4 notable sections: Unused Graphics, Debug Mode, Regional Differences, Revisional Differences — which would you like to hear?"), then fetch text on demand.
-- For platform browsing ("what Genesis games have cut content?"): `iter_games(platforms=["Genesis"])` yields titles cheaply; the user can then pick one for `get_game`.
+- Name The Cutting Room Floor as the source and give the page address.
+- `notable_sections` holds the headings about unused, cut, debug or regional content. The test matches words of the heading, playtest too, so a heading with other words for such content does not pass.
+- An empty result can mean an API error and not "no content".
