@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a1](https://github.com/LeMetadatarr/pytcrf/tree/0.0.5a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pytcrf/compare/0.0.4a1...0.0.5a1)
+
+**Merged pull requests:**
+
+- fix: match the notable hints as words of a heading [\#16](https://github.com/LeMetadatarr/pytcrf/pull/16) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a1](https://github.com/LeMetadatarr/pytcrf/tree/0.0.4a1) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pytcrf/compare/0.0.3a1...0.0.4a1)
