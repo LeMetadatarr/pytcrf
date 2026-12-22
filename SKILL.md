@@ -13,12 +13,20 @@ Use this skill when a user asks about:
 - "What was cut from <game>?" or "Did <game> have any unused content?"
 - Browsing games by platform to discover preservation trivia
 
-The skill is the voice-first / screen-reader replacement for tcrf.net — do not send users to the website; fetch and speak the content for them.
+## Limits of the site
+
+The [robots.txt of tcrf.net](https://tcrf.net/robots.txt) refuses a list of AI crawlers and AI agents, and it sets `ai-train=no` and `use=reference`. An agent that the file refuses must send no request to the site, and must take no other route to its pages. Give the user the address of the page as an alternative. Read the [limits in the README](README.md#limits-of-the-site).
 
 ## Install
 
+`pytcrf` is not on PyPI. Install from a clone, with Python 3.11 or later.
+
 ```bash
-pip install pytcrf
+git clone https://github.com/LeMetadatarr/pytcrf
+cd pytcrf
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow .
 ```
 
 ## Core operations
@@ -108,7 +116,7 @@ Binds all calls to one configured transport with a shared polite delay. Preferre
 ```python
 import pytcrf
 
-client = pytcrf.TCRF(delay=1.5)
+client = pytcrf.TCRF()
 game = client.get_game("Sonic the Hedgehog (Genesis)")
 for s in game.notable_sections:
     text = client.get_section_text(game.title, s.index)
@@ -117,7 +125,7 @@ for s in game.notable_sections:
 
 ## Access notes
 
-pytcrf talks directly to the public MediaWiki JSON API at `tcrf.net/api.php`. No API key or account is required. The client automatically adds the self-referencing `Referer` header the site requires and avoids `list=allpages` (a scraper trap) by enumerating the `Category:Games` tree instead. A configurable polite delay (default 1 second) is applied between requests.
+pytcrf talks directly to the public MediaWiki JSON API at `tcrf.net/api.php`. No API key or account is required. The client automatically adds the self-referencing `Referer` header the site requires and avoids `list=allpages` (a scraper trap) by enumerating the `Category:Games` tree instead. The default delay between requests is 10 seconds.
 
 ## Speaking the results (accessibility)
 
