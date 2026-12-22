@@ -57,7 +57,9 @@ def iter_page_rows(*, platforms: Optional[List[str]] = None,
     """Stream ``(game, platform, section, text)`` rows across the games tree.
 
     Walks :func:`pytcrf.iter_games`, fetches each page's sections and section
-    text, and yields one row per section.
+    text, and yields one row per platform and section. All platform categories
+    are listed before the first page is fetched, because a game can be in more
+    than one of them.
 
     Args:
         platforms:          restrict to these platforms; ``None`` walks all.
@@ -73,8 +75,10 @@ def iter_page_rows(*, platforms: Optional[List[str]] = None,
             print(r["game"], "|", r["section"])
     """
     t = transport or default_transport()
-    for stub in iter_games(platforms=platforms,
-                           per_platform_limit=per_platform_limit, transport=t):
+    # iter_games adds later platforms to a stub after it has yielded it
+    stubs = list(iter_games(platforms=platforms,
+                            per_platform_limit=per_platform_limit, transport=t))
+    for stub in stubs:
         page = get_game(stub.title, with_section_text=True,
                         platforms=stub.platforms, transport=t)
         if page is None:
