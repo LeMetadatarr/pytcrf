@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a3](https://github.com/LeMetadatarr/pytcrf/tree/0.0.5a3) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pytcrf/compare/0.0.5a2...0.0.5a3)
+
+**Merged pull requests:**
+
+- test: deselect the live tests in a plain pytest run [\#19](https://github.com/LeMetadatarr/pytcrf/pull/19) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.5a2](https://github.com/LeMetadatarr/pytcrf/tree/0.0.5a2) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pytcrf/compare/0.0.5a1...0.0.5a2)
