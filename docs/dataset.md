@@ -43,7 +43,7 @@ with open("tcrf_pages.jsonl", encoding="utf-8") as rows:
 | Field | Type | Meaning |
 | :--- | :--- | :--- |
 | `game` | string | Page title |
-| `platform` | string | Platform. A game on two platforms gives a set of rows for each one |
+| `platform` | string | Platform. A game on two platforms gives a set of rows for each one. With `platforms`, only the selected platforms have rows: `platforms=["Genesis"]` gives Genesis rows only |
 | `pageid` | integer or null | Page number in the wiki |
 | `section` | string | Heading |
 | `level` | integer | Heading depth |
