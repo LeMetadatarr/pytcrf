@@ -19,6 +19,7 @@ and ``from_api()`` builders that consume the raw MediaWiki JSON nodes.
 from __future__ import annotations
 
 import dataclasses
+import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 from urllib.parse import quote
@@ -32,6 +33,10 @@ NOTABLE_SECTION_HINTS = (
     "leftover", "hidden", "removed", "development", "early", "placeholder",
     "test", "oddit", "anti-piracy", "easter egg",
 )
+# a hint is a whole word of the heading, with one of these endings at most
+_NOTABLE = re.compile(
+    rf"\b(?:{'|'.join(map(re.escape, NOTABLE_SECTION_HINTS))})(?:s|al|ging|ing|y|ies)?\b",
+    re.IGNORECASE)
 
 
 def page_url(title: str) -> str:
@@ -67,8 +72,7 @@ class Section:
     @property
     def is_notable(self) -> bool:
         """True when the heading looks like cut/unused/regional/debug content."""
-        low = self.line.lower()
-        return any(h in low for h in NOTABLE_SECTION_HINTS)
+        return _NOTABLE.search(self.line) is not None
 
     def to_dict(self) -> Dict[str, Any]:
         d = {k: v for k, v in dataclasses.asdict(self).items() if v is not None}
