@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.2a1](https://github.com/LeMetadatarr/pytcrf/tree/0.0.2a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pytcrf/compare/0.0.1a2...0.0.2a1)
+
+**Merged pull requests:**
+
+- fix\(ci\): pass only the secrets each reusable workflow declares [\#7](https://github.com/LeMetadatarr/pytcrf/pull/7) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a2](https://github.com/LeMetadatarr/pytcrf/tree/0.0.1a2) (2026-08-14)
 
 [Full Changelog](https://github.com/LeMetadatarr/pytcrf/compare/f92d94332675cba64a1c5cb4fa517d67d1bc88b4...0.0.1a2)
