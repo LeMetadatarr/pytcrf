@@ -1,10 +1,12 @@
 """Public surface is importable and stable."""
+from importlib.metadata import version
+
 import pytcrf
 
 
 def test_version():
     assert isinstance(pytcrf.__version__, str)
-    assert pytcrf.__version__.startswith("0.0.1")
+    assert pytcrf.__version__ == version("pytcrf")
 
 
 def test_exports():
