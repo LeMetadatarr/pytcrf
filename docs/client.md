@@ -52,7 +52,7 @@ Debug Mode Hold A and press Start on the title screen.
 None
 ```
 
-`get_game` sends one request. With `with_section_text=True`, it sends one more request for each section. That call returns no platforms unless you also give `platforms` or `with_wikitext=True` ([issue 10](https://github.com/LeMetadatarr/pytcrf/issues/10)). `get_game` does not follow sub-pages of a game page.
+`get_game` sends one request. With `with_section_text=True`, it sends one more request for each section. `get_game` does not follow sub-pages of a game page.
 
 A response that holds an API error gives the same result as no match: `None`, an empty string or no members. To see which one you have, read the `error` key of the [API response](advanced.md#errors).
 
@@ -87,7 +87,7 @@ The iterators follow the continuation token of the API. `TCRF` has no `load_sect
 
 `get_game` takes the platforms from the `platform`, `console`, `system` or `format` parameter of the page wikitext. `platforms=[...]` replaces them.
 
-`is_notable` is true when the heading holds one of the strings of `NOTABLE_SECTION_HINTS` in `pytcrf/models.py`, such as unused, cut, debug or regional. It is a substring test, so a heading such as "Cutscenes" also passes ([issue 11](https://github.com/LeMetadatarr/pytcrf/issues/11)).
+`is_notable` is true when a hint of `NOTABLE_SECTION_HINTS` in `pytcrf/models.py` is a word of the heading, such as unused, cut, debug, regional or playtest. The word can have an ending such as `s`, `ed` or `ing`. A word also ends at a digit, at `_` and before a capital after a small letter. "Debugging" and "DebugMenu" pass, and "Cutscenes" does not.
 
 `pytcrf.ids.game_to_extra(game)` gives a flat dictionary of strings: `tcrf_title`, `tcrf_url`, and, when the data exists, `tcrf_pageid`, `tcrf_platforms`, `tcrf_sections` and `tcrf_notable_sections`. The last three hold JSON arrays. `pytcrf.ids.canonical_id(game)` gives the title.
 

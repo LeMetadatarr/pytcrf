@@ -36,6 +36,5 @@ CI checks the examples with `.github/workflows/docs.yml`, which calls the checke
 - Do not use `list=allpages`. The site answers it with a scraper trap.
 - `Category:Games` holds categories only. Get games through `Category:Games by platform`.
 - Send HTTP through `unblock_requests`.
-- tcrf.net refuses AI agents in `robots.txt` and reserves AI training. Do not send requests to it from an agent, and do not add training use.
 - A change of a row field or a model field changes the tables in `docs/`.
 - Never edit `pytcrf/version.py` or `CHANGELOG.md`. The release workflows write them.

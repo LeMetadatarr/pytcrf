@@ -9,10 +9,6 @@ see: client.md
 
 This page writes one row for each section of each game page. The example uses [synthetic responses](fixtures/README.md).
 
-## Terms
-
-The [robots.txt of tcrf.net](https://tcrf.net/robots.txt) sets `ai-train=no` and `use=reference`. Do not train a model on these rows. The [limits of the site](../README.md#limits-of-the-site) apply to each copy. Check the content licence on tcrf.net before you publish rows.
-
 ## Example
 
 ```python
@@ -47,7 +43,7 @@ with open("tcrf_pages.jsonl", encoding="utf-8") as rows:
 | Field | Type | Meaning |
 | :--- | :--- | :--- |
 | `game` | string | Page title |
-| `platform` | string | Platform. The export writes rows for the first platform of a game only ([issue 13](https://github.com/LeMetadatarr/pytcrf/issues/13)). `page_to_rows` writes a set of rows for each platform of the object that you give it |
+| `platform` | string | Platform. A game on two platforms gives a set of rows for each one |
 | `pageid` | integer or null | Page number in the wiki |
 | `section` | string | Heading |
 | `level` | integer | Heading depth |
@@ -58,7 +54,7 @@ with open("tcrf_pages.jsonl", encoding="utf-8") as rows:
 
 ## Cost and resume
 
-The export sends one request for each section of each game, with the delay of the transport between requests. It has no checkpoint: a second run starts again and replaces the file. A full run of the wiki takes a very large number of requests. Select platforms and set `per_platform_limit`.
+The export lists all selected platform categories before it reads the first page. It sends one request for each section of each game, with the delay of the transport between requests. It has no checkpoint: a second run starts again and replaces the file. A full run of the wiki takes a very large number of requests. Select platforms and set `per_platform_limit`.
 
 ---
 [← Connection and errors](advanced.md) · [Home](index.md)

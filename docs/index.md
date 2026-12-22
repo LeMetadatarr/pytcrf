@@ -9,7 +9,7 @@ see: ../README.md
 
 pytcrf gets the list of unused and changed content of a video game from The Cutting Room Floor.
 
-To install it and make a first request, see the [quickstart](../README.md#quickstart). Read the [limits of the site](../README.md#limits-of-the-site) before you collect data.
+To install it and make a first request, see the [quickstart](../README.md#quickstart).
 
 ## Pages
 

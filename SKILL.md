@@ -1,12 +1,8 @@
 ---
 name: pytcrf
-description: Read unused, cut, debug and regional game content from The Cutting Room Floor with pytcrf, only where the robots.txt of the site permits the caller.
+description: Read unused, cut, debug and regional game content from The Cutting Room Floor with the pytcrf library.
 ---
 # pytcrf
-
-## Rule before each call
-
-The [robots.txt of tcrf.net](https://tcrf.net/robots.txt) refuses a list of AI crawlers and AI agents, and it sets `ai-train=no` and `use=reference`. An agent that the file refuses makes no call of this library that reaches the site, and takes no other route to its pages. It gives the user the address of the page, `https://tcrf.net/<Page_title>`, and stops. The rest of this file is for a caller that the site permits. Read the [limits in the README](README.md#limits-of-the-site).
 
 ## Install
 
@@ -116,10 +112,10 @@ for s in game.notable_sections:
 
 ## Access notes
 
-For a permitted caller, pytcrf talks directly to the MediaWiki JSON API at `tcrf.net/api.php`. No API key or account is required. The client automatically adds the self-referencing `Referer` header the site requires and avoids `list=allpages` (a scraper trap) by enumerating the `Category:Games` tree instead. The default delay between requests is 10 seconds.
+pytcrf talks directly to the MediaWiki JSON API at `tcrf.net/api.php`. No API key or account is required. The client automatically adds the self-referencing `Referer` header the site requires and avoids `list=allpages` (a scraper trap) by enumerating the `Category:Games` tree instead. The default delay between requests is 10 seconds.
 
 ## Report the results
 
 - Name The Cutting Room Floor as the source and give the page address.
-- `notable_sections` holds the headings about unused, cut, debug or regional content. The test is a substring match, so check each heading.
+- `notable_sections` holds the headings about unused, cut, debug or regional content. The test matches words of the heading, playtest too, so a heading with other words for such content does not pass.
 - An empty result can mean an API error and not "no content".

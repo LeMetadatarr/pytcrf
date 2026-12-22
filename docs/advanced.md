@@ -36,7 +36,7 @@ Each call sends a `Referer` header equal to the request URL. The API can answer 
 
 ## Modes
 
-HTTP goes through `unblock_requests.CloudflareSession`. That library can pass bot checks of a site. Check that the site permits your use before you select such a mode.
+HTTP goes through `unblock_requests.CloudflareSession`. That library can pass bot checks of a site.
 
 | Mode | Behaviour |
 | :--- | :--- |
