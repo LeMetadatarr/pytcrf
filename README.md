@@ -1,92 +1,66 @@
 # pytcrf
+<!-- agent-hint
+covers: what pytcrf is, how to install it and one first request
+source: pytcrf/games.py, pytcrf/transport.py, pyproject.toml
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: docs/index.md
+-->
 
-Typed Python client for [The Cutting Room Floor](https://tcrf.net) (TCRF) — a
-MediaWiki that documents the **unused, cut, regional and debug content** of
-individual video games: leftover graphics, hidden debug menus, prototype
-differences, revisional and regional changes.
+pytcrf is a Python client for [The Cutting Room Floor](https://tcrf.net) (TCRF), a wiki about unused content in video games. It lists platforms and games, reads the sections of a game page, and writes the section text to a JSONL file. The client needs no API key.
 
-pytcrf talks **directly to the TCRF MediaWiki JSON API** (`tcrf.net/api.php`)
-behind typed dataclasses, enumerates games through the `Category:Games` tree,
-parses each article's section structure, and exports a game-preservation corpus
-of `(game, platform, section, text)` rows. It is the metadata counterpart to
-`pyromhacking`.
+pytcrf has no search call, and it downloads no images or other media files.
+
+You are responsible for the terms of [TCRF](https://tcrf.net).
 
 ## Install
 
+You need Python 3.11 or later. Install from a clone, because `pytcrf` is not on PyPI.
+
 ```bash
-pip install pytcrf
-pip install pytcrf[stealth]   # adds curl-cffi — recommended (see below)
-pip install pytcrf[test]      # adds pytest
+git clone https://github.com/LeMetadatarr/pytcrf
+cd pytcrf
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow .
 ```
 
-> **Anti-bot:** TCRF guards its API two ways. (1) A *referer interstitial* — any
-> request without a `Referer` pointing back at the requested page is answered
-> with a "verify you aren't a bot" page; pytcrf sends a self-referencing referer
-> on every call, exactly what a browser sends on the "continue" click. (2) A
-> *scraper trap* — `list=allpages` returns a multi-megabyte garbage payload, so
-> pytcrf enumerates the `Category:Games` tree instead. Everything routes through
-> `unblock_requests` (curl_cffi TLS impersonation, FlareSolverr, Wayback). See
-> [docs/advanced.md](docs/advanced.md).
+## Quickstart
 
-## 30-second tour
+This example reads one game page. The output comes from a [synthetic response](docs/fixtures/README.md), so the game is invented.
 
 ```python
 import pytcrf
 
-# the platforms TCRF organises games by
-plats = pytcrf.list_platforms()
-print(len(plats), plats[:5])
-
-# walk games on a platform (cheap: titles + platform, sections not fetched yet)
-for g in pytcrf.iter_games(platforms=["Genesis"], per_platform_limit=3):
-    print(g.platforms, g.title)
-
-# one game's section structure — its cut/unused/regional/debug content map
-game = pytcrf.get_game("Sonic the Hedgehog (Genesis)")
-print(game.title, game.platforms)             # ['Genesis']
-for s in game.notable_sections:
-    print(" ", s.level, s.line)               # Debug Mode, Unused Sprites, ...
-
-# canonical external-id anchor
-from pytcrf.ids import game_to_extra
-game_to_extra(game)["tcrf_title"]             # 'Sonic the Hedgehog (Genesis)'
+game = pytcrf.get_game("Example Quest (Genesis)")
+print(game.title, game.platforms)
+for section in game.notable_sections:
+    print(section.level, section.line)
 ```
 
-## What you can fetch
-
-| Function | Returns | Source |
-|---|---|---|
-| `list_platforms()` | `List[str]` | `Category:Games by platform` |
-| `iter_games(platforms=…)` | `Iterator[GamePage]` | `Category:<platform> games` |
-| `iter_category_members(cat)` | `Iterator[CategoryMember]` | `categorymembers` |
-| `get_game("…")` | `GamePage` / `None` | `action=parse` (sections) |
-| `get_section_text(title, idx)` | `str` | `action=parse&prop=text` |
-
-A `GamePage` carries `title` (the `tcrf_title` anchor), `pageid`, `platforms`,
-`sections: List[Section]` and, when fetched, `wikitext`. Each `Section` has a
-`level`, `line`, `anchor`, `is_notable` flag and (when loaded) plain `text`.
-
-## Dataset
-
-```python
-from pytcrf import dataset
-
-# one row per (game, platform, section, text) — validate on a small sample first
-dataset.build_pages_dataset("tcrf_pages.jsonl",
-                            platforms=["Genesis"], per_platform_limit=3,
-                            notable_only=True)
+```text
+Example Quest (Genesis) ['Genesis']
+2 Unused Graphics
+2 Debug Mode
 ```
 
-A game-preservation corpus that pairs with `pyromhacking`. See
-[docs/dataset.md](docs/dataset.md).
+For a real game, give the exact title of its TCRF page.
+
+## Related
+
+[pyromhacking](https://github.com/LeMetadatarr/pyromhacking) is a client for romhacking data. TCRF tells what a game holds or lost, and romhacking data tells what people changed. The page title (`tcrf_title`) is the identifier of a game here.
+
+The scripts in [examples/](examples/) reach the live site.
 
 ## Documentation
 
-- [docs/quickstart.md](docs/quickstart.md) — the essentials
-- [docs/api.md](docs/api.md) — every function and model field
-- [docs/categories.md](docs/categories.md) — the `Category:Games` tree and enumeration
-- [docs/advanced.md](docs/advanced.md) — transport, the interstitial, the scraper trap
-- [docs/dataset.md](docs/dataset.md) — datasets this client produces and the ML tasks they serve
-- [PROVENANCE.md](PROVENANCE.md) — source, licensing, polite scraping
+| Page | What you get there |
+| :--- | :--- |
+| [Documentation index](docs/index.md) | The reading order |
+| [Query TCRF](docs/client.md) | Each call, its result and the fields |
+| [Connection and errors](docs/advanced.md) | Request delay, modes, proxy, timeout, errors |
+| [Datasets](docs/dataset.md) | The JSONL export and its fields |
 
-Runnable, numbered scripts live in [examples/](examples/).
+## License
+
+The code is Apache-2.0.

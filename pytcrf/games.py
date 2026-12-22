@@ -151,12 +151,12 @@ def get_game(title: str, *, with_wikitext: bool = False,
 
     Args:
         title:             the page title (the ``tcrf_title`` anchor).
-        with_wikitext:     also fetch the raw page wikitext (enables infobox
-                           platform detection when *platforms* is not given).
+        with_wikitext:     also fetch the raw page wikitext. It is fetched in
+                           any case when *platforms* is not given.
         with_section_text: fetch and attach plain text for every section (one
                            extra API call per section — use for corpus builds).
         platforms:         override the platform list (otherwise inferred from
-                           the wikitext infobox when *with_wikitext*).
+                           the wikitext infobox).
 
     Returns ``None`` when the page does not exist.
 
@@ -168,9 +168,7 @@ def get_game(title: str, *, with_wikitext: bool = False,
     """
     t = _t(transport)
     props = ["sections"]
-    if with_wikitext or (platforms is None and with_section_text is False):
-        # wikitext is cheap and gives platform fallback; always grab it unless
-        # the caller is doing a heavy section-text crawl and supplied platforms.
+    if with_wikitext or platforms is None:
         props.append("wikitext")
     data = t.api({"action": "parse", "page": title, "prop": "|".join(props)})
     parse = data.get("parse")
@@ -221,7 +219,7 @@ class TCRF:
     Example::
 
         import pytcrf
-        client = pytcrf.TCRF(delay=1.5)
+        client = pytcrf.TCRF(delay=10.0)
         g = client.get_game("Sonic the Hedgehog (Genesis)")
     """
 
@@ -229,7 +227,7 @@ class TCRF:
                  flaresolverr_timeout_ms: Optional[int] = None,
                  wayback: bool = False,
                  wayback_fallback: Optional[bool] = None,
-                 delay: float = 1.0) -> None:
+                 delay: float = 10.0) -> None:
         if isinstance(transport, Transport):
             self.transport = transport
         else:
