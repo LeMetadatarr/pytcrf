@@ -19,6 +19,7 @@ and ``from_api()`` builders that consume the raw MediaWiki JSON nodes.
 from __future__ import annotations
 
 import dataclasses
+import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 from urllib.parse import quote
@@ -30,8 +31,14 @@ BASE = "https://tcrf.net"
 NOTABLE_SECTION_HINTS = (
     "unused", "cut", "debug", "regional", "revision", "prototype", "beta",
     "leftover", "hidden", "removed", "development", "early", "placeholder",
-    "test", "oddit", "anti-piracy", "easter egg",
+    "test", "playtest", "oddit", "anti-piracy", "easter egg",
 )
+# a hint is a whole word of the heading, with one of these endings at most.
+# A word also ends at a digit, at "_" and before a capital after a small letter.
+_EDGE = r"(?:(?<![^\W\d_])|(?![^\W\d_])|(?<=[a-z])(?=[A-Z]))"
+_NOTABLE = re.compile(
+    rf"{_EDGE}(?i:(?:{'|'.join(map(re.escape, NOTABLE_SECTION_HINTS))})"
+    rf"(?:s|al|y|ies|ed|ers?|ing|ged|gers?|ging|ting)?){_EDGE}")
 
 
 def page_url(title: str) -> str:
@@ -67,8 +74,7 @@ class Section:
     @property
     def is_notable(self) -> bool:
         """True when the heading looks like cut/unused/regional/debug content."""
-        low = self.line.lower()
-        return any(h in low for h in NOTABLE_SECTION_HINTS)
+        return _NOTABLE.search(self.line) is not None
 
     def to_dict(self) -> Dict[str, Any]:
         d = {k: v for k, v in dataclasses.asdict(self).items() if v is not None}
