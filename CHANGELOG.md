@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.0.4a1](https://github.com/LeMetadatarr/pytcrf/tree/0.0.4a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pytcrf/compare/0.0.3a1...0.0.4a1)
+
+**Merged pull requests:**
+
+- fix: keep the platforms of a page in get\_game and in the export [\#15](https://github.com/LeMetadatarr/pytcrf/pull/15) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.3a1](https://github.com/LeMetadatarr/pytcrf/tree/0.0.3a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pytcrf/compare/0.0.2a1...0.0.3a1)
+
+**Merged pull requests:**
+
+- fix\(ci\): require Python 3.11 or later [\#9](https://github.com/LeMetadatarr/pytcrf/pull/9) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.2a1](https://github.com/LeMetadatarr/pytcrf/tree/0.0.2a1) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pytcrf/compare/0.0.1a2...0.0.2a1)
