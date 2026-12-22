@@ -38,4 +38,6 @@ include = ["pytcrf*"]
 version = {attr = "pytcrf.version.__version__"}
 
 [tool.pytest.ini_options]
+# Live tests are off by default. Run them with: pytest -m live
+addopts = "-m 'not live'"
 markers = ["live: hits tcrf.net over the network (deselect with -m 'not live')"]
