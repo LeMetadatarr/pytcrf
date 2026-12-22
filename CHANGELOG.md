@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a2](https://github.com/LeMetadatarr/pytcrf/tree/0.0.5a2) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pytcrf/compare/0.0.5a1...0.0.5a2)
+
+**Merged pull requests:**
+
+- docs: README, docs index, navigation and agent hints [\#12](https://github.com/LeMetadatarr/pytcrf/pull/12) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.5a1](https://github.com/LeMetadatarr/pytcrf/tree/0.0.5a1) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pytcrf/compare/0.0.4a1...0.0.5a1)
