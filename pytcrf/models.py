@@ -31,12 +31,14 @@ BASE = "https://tcrf.net"
 NOTABLE_SECTION_HINTS = (
     "unused", "cut", "debug", "regional", "revision", "prototype", "beta",
     "leftover", "hidden", "removed", "development", "early", "placeholder",
-    "test", "oddit", "anti-piracy", "easter egg",
+    "test", "playtest", "oddit", "anti-piracy", "easter egg",
 )
-# a hint is a whole word of the heading, with one of these endings at most
+# a hint is a whole word of the heading, with one of these endings at most.
+# A word also ends at a digit, at "_" and before a capital after a small letter.
+_EDGE = r"(?:(?<![^\W\d_])|(?![^\W\d_])|(?<=[a-z])(?=[A-Z]))"
 _NOTABLE = re.compile(
-    rf"\b(?:{'|'.join(map(re.escape, NOTABLE_SECTION_HINTS))})(?:s|al|ging|ing|y|ies)?\b",
-    re.IGNORECASE)
+    rf"{_EDGE}(?i:(?:{'|'.join(map(re.escape, NOTABLE_SECTION_HINTS))})"
+    rf"(?:s|al|y|ies|ed|ers?|ing|ged|gers?|ging|ting)?){_EDGE}")
 
 
 def page_url(title: str) -> str:
